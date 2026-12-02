@@ -6,13 +6,13 @@
 
 ## 2. Motivation
 
-Malaria caused an estimated 282 million cases and 610,000 deaths in 2024, about 95% of them in the WHO African Region ([WHO World Malaria Report 2025](https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2025)). The standard diagnosis is a microscopist counting parasites in a stained blood smear, which is slow, varies between readers, and needs trained staff who are scarce where malaria is most common. Classifying single cells is the building block of automatic parasite counting (infected cells divided by all cells). The scientific question is how much of the signal is simple stain color, which a basic model can read, and how much needs shape and texture, which a network can learn. The answer is useful to groups building screening tools and to the clinics that could use them.
+Malaria caused an estimated 282 million cases and 610,000 deaths in 2024, about 95% of them in the WHO African Region ([WHO World Malaria Report 2025]). The standard diagnosis is a microscopist counting parasites in a stained blood smear, which is slow, varies between readers, and needs trained staff who are scarce where malaria is most common. Classifying single cells is the building block of automatic parasite counting (infected cells divided by all cells). The scientific question is how much of the signal is simple stain color, which a basic model can read, and how much needs shape and texture, which a network can learn. The answer is useful to groups building screening tools and to the clinics that could use them.
 
 ## 3. Data
 
 | | |
 |---|---|
-| **Source** | [Cell Images for Detecting Malaria (Kaggle)](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria), a copy of the NIH National Library of Medicine dataset ([NLM page](https://lhncbc.nlm.nih.gov/LHC-downloads/dataset.html)). Paper: Rajaraman et al. (2018), [PeerJ 6:e4568](https://doi.org/10.7717/peerj.4568) |
+| **Source** | [Cell Images for Detecting Malaria (Kaggle)](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria), a copy of the NIH National Library of Medicine dataset ([NLM page]). Paper: Rajaraman et al. (2018) |
 | **Access** | Public, no application. `python get_data.py` downloads it with `kagglehub` (it may ask for a free Kaggle login). Images are not committed to this repo |
 | **Size** | 27,558 PNG images, 13,779 per class, about 337 MiB |
 | **Time span** | Slides photographed in 2015 (the dates are in the file names) |
@@ -36,17 +36,6 @@ One sample is one cell image. The input is a 64×64×3 pixel array and the outpu
 
 [`data_check.ipynb`](data_check.ipynb) loads every image, parses the patient code from the file name, and checks labels, sizes and unreadable files. Run it and paste the table printed by its last cell here:
 
-| Check | Result |
-|---|---|
-| Images loaded | ___ |
-| Unreadable images / names without a patient code | ___ |
-| Unique patient codes (with both classes) | ___ |
-| Image width, min / median / max | ___ |
-
-The classes are balanced by design (13,779 each). Sample cells from each class:
-
-![Sample parasitized and uninfected cells](figures/data_check.png)
-
 ## 7. Risks
 
 | Risk | Fallback |
@@ -57,7 +46,7 @@ The classes are balanced by design (13,779 each). Sample cells from each class:
 | Training time on a laptop | Use 32×32 images, or 5,000 cells per class |
 | The CNN does not work in time | Smaller version: hand-made color and texture features with gradient boosting, same split and metric |
 
-## 8. Timeline (10 weeks of 290B)
+## 8. Timeline (10 weeks)
 
 | Week | Milestone |
 |---|---|
