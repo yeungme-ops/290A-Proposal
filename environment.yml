@@ -1,0 +1,16 @@
+name: malaria-project
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - pandas
+  - matplotlib
+  - pillow
+  - scikit-learn
+  - ipykernel
+  - jupyterlab
+  - pip:
+      - kagglehub
+# PyTorch is added in 290B when the CNN is trained; the data check does not need it
